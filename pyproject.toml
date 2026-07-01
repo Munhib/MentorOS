@@ -1,0 +1,22 @@
+[project]
+name = "mentoros"
+version = "0.1.0"
+description = "AI Engineering Mentor"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "typer>=0.16.0",
+    "rich>=14.0.0",
+    "requests>=2.32.0",
+]
+
+[project.scripts]
+mentor = "mentor_cli.main:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mentor*", "mentor_cli*"]
