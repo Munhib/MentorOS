@@ -3,16 +3,15 @@ from abc import ABC, abstractmethod
 
 class AIProvider(ABC):
     """
-    Base interface for every Large Language Model provider.
+    Base interface for every AI provider.
     """
 
     @abstractmethod
     def chat(
         self,
-        system_prompt: str,
-        user_prompt: str,
+        messages: list[dict[str, str]],
     ) -> str:
         """
-        Send a chat request to the provider.
+        Send a chat request to an AI model.
         """
         raise NotImplementedError

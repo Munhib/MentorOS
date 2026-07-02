@@ -5,36 +5,32 @@ from mentor.providers.base import AIProvider
 
 
 class OllamaProvider(AIProvider):
+    """
+    Ollama implementation of AIProvider.
+    """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.url = f"{settings.ollama_host}/api/chat"
 
-    def chat(self, system_prompt: str, user_prompt: str) -> str:
+    def chat(
+        self,
+        messages: list[dict[str, str]],
+    ) -> str:
 
         payload = {
             "model": settings.model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
+            "messages": messages,
             "stream": False,
         }
-
-        print("Sending request to:", self.url)
-        print("Payload:", payload)
 
         response = requests.post(
             self.url,
             json=payload,
-            timeout=300,
+            timeout=settings.timeout,
         )
-
-        print("Status:", response.status_code)
-        print("Headers:", response.headers)
-        print("Raw response:")
-        print(response.text)
 
         response.raise_for_status()
 
-        return response.text
-    
+        data = response.json()
+
+        return data["message"]["content"]
