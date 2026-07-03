@@ -1,29 +1,16 @@
 from dataclasses import dataclass
-import os
 
 
 @dataclass(slots=True)
+
+@dataclass
 class Settings:
-    """
-    Global application settings.
-    """
+    provider: str = "ollama"
+    model: str = "qwen3:4b"
 
-    ollama_host: str = os.getenv(
-        "OLLAMA_HOST",
-        "http://localhost:11434",
-    )
+    ollama_host: str = "http://localhost:11434"
 
-    model: str = os.getenv(
-        "MENTOR_MODEL",
-        "qwen3:4b",
-    )
-
-    timeout: int = int(
-        os.getenv(
-            "MENTOR_TIMEOUT",
-            "120",
-        )
-    )
+    timeout: int = 300
 
 
 settings = Settings()

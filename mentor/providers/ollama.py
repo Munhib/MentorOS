@@ -22,6 +22,9 @@ class OllamaProvider(AIProvider):
             "messages": messages,
             "stream": False,
         }
+        
+        print("Sending payload:")
+        print(payload)
 
         response = requests.post(
             self.url,
